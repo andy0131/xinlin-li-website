@@ -3,41 +3,32 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="../js/site-theme.js"></script>
 
-  <!-- 日夜主題：預設跟隨系統偏好（prefers-color-scheme）；使用者手動切換過後改以其選擇為準，並盡早執行避免閃爍 -->
-  <script>
-    (function () {
-      var storedTheme = localStorage.getItem('theme');
-      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (storedTheme === 'dark' || (storedTheme !== 'light' && prefersDark)) {
-        document.documentElement.setAttribute('data-theme', 'dark');
-      }
-    })();
-  </script>
 
   <!-- SEO -->
-  <title>里民陳情 | 5 號謝誌謙 新林里首屆里長候選人</title>
-  <meta name="description" content="新林里里民陳情管道：路燈不亮、道路坑洞、水溝堵塞、垃圾清運、交通停車等問題，填寫地點與說明並附上照片，即可取得案件編號追蹤處理進度。" />
+  <title>反映里內問題 | 新林里里民服務</title>
+  <meta name="description" content="回報新林里的路燈、道路、排水及其他生活環境問題，使用案件編號與查詢碼追蹤進度。" />
   <meta name="keywords" content="新林里, 陳情, 里民服務, 謝誌謙, 林口, 路燈報修, 道路坑洞, 里長" />
-  <meta name="author" content="謝誌謙競選團隊" />
+  <meta name="author" content="新林里里民服務" />
 
   <link rel="canonical" href="https://newlinkou.com/petition/" />
 
   <!-- Open Graph -->
   <meta property="og:url" content="https://newlinkou.com/petition/" />
-  <meta property="og:title" content="里民陳情 | 5 號謝誌謙 新林里里長候選人" />
-  <meta property="og:description" content="路燈不亮、路面坑洞、水溝堵塞？拍張照、填三個欄位，一分鐘完成陳情，並取得可追蹤的案件編號。" />
+  <meta property="og:title" content="反映里內問題 | 新林里里民服務" />
+  <meta property="og:description" content="回報新林里的路燈、道路、排水及其他生活環境問題，使用案件編號與查詢碼追蹤進度。" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_TW" />
-  <meta property="og:site_name" content="謝誌謙 新林里里長候選人" />
-  <meta property="og:image" content="https://newlinkou.com/assets/images/001.jpg" />
+  <meta property="og:site_name" content="新林里里民服務" />
+  <meta property="og:image" content="https://newlinkou.com/assets/social/xinlin-service.jpg" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="里民陳情 | 5 號謝誌謙 新林里里長候選人" />
-  <meta name="twitter:description" content="拍張照、填三個欄位，一分鐘完成陳情，並取得可追蹤的案件編號。" />
-  <meta name="twitter:image" content="https://newlinkou.com/assets/images/001.jpg" />
+  <meta name="twitter:title" content="反映里內問題 | 新林里里民服務" />
+  <meta name="twitter:description" content="回報新林里的路燈、道路、排水及其他生活環境問題，使用案件編號與查詢碼追蹤進度。" />
+  <meta name="twitter:image" content="https://newlinkou.com/assets/social/xinlin-service.jpg" />
 
   <!-- Schema.org 結構化資料 -->
   <script type="application/ld+json">
@@ -47,7 +38,7 @@
       {
         "@type": "WebPage",
         "@id": "https://newlinkou.com/petition/#webpage",
-        "name": "里民陳情",
+        "name": "反映里內問題",
         "description": "新林里里民陳情受理管道，可上傳照片並取得案件編號追蹤處理進度。",
         "inLanguage": "zh-TW",
         "url": "https://newlinkou.com/petition/",
@@ -58,7 +49,8 @@
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://newlinkou.com/" },
-          { "@type": "ListItem", "position": 2, "name": "里民陳情", "item": "https://newlinkou.com/petition/" }
+          { "@type": "ListItem", "position": 2, "name": "里民服務", "item": "https://newlinkou.com/services/" },
+          { "@type": "ListItem", "position": 3, "name": "反映里內問題", "item": "https://newlinkou.com/petition/" }
         ]
       }
     ]
@@ -78,98 +70,26 @@
 
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg" />
 
-  <link rel="stylesheet" href="../css/style.css?v=20261029-ballot-5-cutout" />
+  <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/subpage.css" />
   <link rel="stylesheet" href="../css/petition.css" />
+  <script src="../js/site-chrome.js?v=classic-20261203" defer></script>
+  <link rel="stylesheet" href="../css/site-chrome.css?v=classic-20261203" />
 </head>
 
-<body>
+<body data-page="services">
 
-  <!-- ══════════════════════════════════════
-       NAVBAR
-  ══════════════════════════════════════ -->
-  <nav id="navbar" class="navbar" role="navigation" aria-label="主要導覽">
-    <div class="nav-container">
-      <a href="../index.html" class="nav-logo" aria-label="5 號謝誌謙，回到首頁">
-        <svg class="nav-logo-mark" viewBox="0 0 90.7 90.7" aria-hidden="true">
-          <rect x="0" y="85.7" width="90.7" height="5" fill="#4f8ef7" opacity="0.75" />
-          <polygon points="5,56.1 15.1,50.4 15.1,85.7 5,85.7" fill="#5a6478" />
-          <polygon points="22.7,33.4 32.8,27.7 32.8,85.7 22.7,85.7" fill="#5a6478" />
-          <polygon points="40.3,5.7 50.4,0 50.4,85.7 40.3,85.7" fill="#f5c842" />
-          <polygon points="58,37.8 68,43.5 68,85.7 58,85.7" fill="#5a6478" />
-          <polygon points="75.6,58 85.7,63.6 85.7,85.7 75.6,85.7" fill="#5a6478" />
-        </svg>
-        <span class="nav-logo-text">
-          <span class="nav-logo-name"><span class="ballot-number ballot-number--nav" aria-hidden="true">5</span>謝誌謙</span>
-          <span class="nav-logo-sub">新林里里長候選人</span>
-        </span>
-      </a>
-      <div class="nav-right">
-        <ul class="nav-links" id="navLinks" role="list">
-          <li class="nav-item-has-sub">
-            <button type="button" class="nav-link nav-sub-toggle" id="navLookupToggle" aria-expanded="false" aria-controls="navLookupSub">
-              地址查詢
-              <svg class="nav-sub-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </button>
-            <ul class="nav-sub" id="navLookupSub" role="list">
-              <li><a href="../index.html#lookup" class="nav-sub-link">快速查詢</a></li>
-              <li><a href="../xinlin-address/" class="nav-sub-link">門牌對照表</a></li>
-            </ul>
-          </li>
-          <li><a href="../index.html#about" class="nav-link">關於誌謙</a></li>
-          <li class="nav-item-has-sub">
-            <button type="button" class="nav-link nav-sub-toggle" id="navPolicyToggle" aria-expanded="false" aria-controls="navPolicySub">
-              政見主張
-              <svg class="nav-sub-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </button>
-            <ul class="nav-sub" id="navPolicySub" role="list">
-              <li><a href="../index.html#policy" class="nav-sub-link">核心政見</a></li>
-              <li><a href="../index.html#foundation" class="nav-sub-link">第一件事</a></li>
-              <li><a href="../whitepaper/" class="nav-sub-link">政策白皮書</a></li>
-            </ul>
-          </li>
-          <li class="nav-item-has-sub">
-            <button type="button" class="nav-link nav-sub-toggle active" id="navPetitionToggle" aria-expanded="false" aria-controls="navPetitionSub">
-              里民陳情
-              <svg class="nav-sub-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </button>
-            <ul class="nav-sub" id="navPetitionSub" role="list">
-              <li><a href="./" class="nav-sub-link active">我要陳情</a></li>
-              <li><a href="#caseLookup" class="nav-sub-link">進度查詢</a></li>
-              <li><a href="../petition-board/" class="nav-sub-link">公開進度</a></li>
-            </ul>
-          </li>
-          <li><a href="../donate/" class="nav-link">政治獻金</a></li>
-          <li><a href="../index.html#community" class="nav-link">社群與聯絡</a></li>
-        </ul>
-        <button class="theme-toggle" id="themeToggle" aria-label="切換深色／淺色模式" aria-pressed="false">
-          <svg class="icon theme-toggle-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
-          </svg>
-          <svg class="icon theme-toggle-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2" />
-            <path d="M12 20v2" />
-            <path d="m4.93 4.93 1.41 1.41" />
-            <path d="m17.66 17.66 1.41 1.41" />
-            <path d="M2 12h2" />
-            <path d="M20 12h2" />
-            <path d="m6.34 17.66-1.41 1.41" />
-            <path d="m19.07 4.93-1.41 1.41" />
-          </svg>
-        </button>
-        <button class="nav-toggle" id="navToggle" aria-label="開啟選單" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
-  </nav>
+  <div data-site-header>
+    <noscript>
+      <nav class="site-shell site-fallback" aria-label="主要導覽">
+        <a href="../">新林里首頁</a>
+        <a href="../news/">最新消息</a>
+        <a href="../services/">里民服務</a>
+        <a href="../progress/">里政進度</a>
+        <a href="../contact/">聯絡我們</a>
+      </nav>
+    </noscript>
+  </div>
 
   <!-- ══════════════════════════════════════
        頁首
@@ -177,15 +97,13 @@
   <header class="page-head">
     <div class="container">
       <nav class="breadcrumb" aria-label="麵包屑導覽">
-        <a href="../index.html">首頁</a> ／ <span aria-current="page">里民陳情</span>
+        <a href="../">首頁</a> ／ <a href="../services/">里民服務</a> ／ <span aria-current="page">反映里內問題</span>
       </nav>
-      <div class="section-label">里民陳情</div>
+      <div class="section-label">反映里內問題</div>
       <h1 class="section-title">里內有狀況，<em>直接告訴我</em></h1>
       <p class="page-head-lead">
-        路燈不亮、路面坑洞、水溝堵塞、垃圾沒清、違停擋道 ——
-        拍張照、填三個欄位，一分鐘就能送出。
-        送出後會拿到一組案件編號，我把它轉給區公所或相關單位，
-        處理進度公開在<a href="../petition-board/">陳情進度看板</a>。
+        遇到路燈不亮、道路坑洞或排水堵塞，可以填寫地點和狀況，需要時附上照片。
+        送出後會取得案件編號與查詢碼。已有這兩項資訊，可以直接<a href="#caseLookup">查我的案件</a>。
       </p>
     </div>
   </header>
@@ -193,13 +111,15 @@
   <!-- ══════════════════════════════════════
        陳情表單
   ══════════════════════════════════════ -->
-  <main class="petition">
+  <main class="petition" id="main-content" tabindex="-1">
 
     <div class="notice">
       <strong>緊急狀況請直接撥打電話。</strong>
       火災、救護請撥 119，刑案、危險狀況請撥 110，路樹倒塌等立即危害請撥 1999 新北市民專線。
       這裡受理的是需要追蹤與協調的一般里政案件。
     </div>
+
+    <p class="notice">交接期間，現行表單由謝誌謙競選團隊收件。送出前可先閱讀下方的個人資料蒐集告知，有疑問請從<a href="../contact/">聯絡我們</a>確認。</p>
 
     <form id="petitionForm" novalidate>
 
@@ -413,67 +333,14 @@
 
   </main>
 
-  <!-- ══════════════════════════════════════
-       FOOTER
-  ══════════════════════════════════════ -->
-  <footer class="footer" role="contentinfo">
-    <div class="container">
-      <div class="footer-grid">
-
-        <div class="footer-brand">
-          <div class="footer-brand-name"><span class="ballot-number ballot-number--footer" aria-hidden="true">5</span><span>謝誌謙<span class="sr-only">，5 號</span></span></div>
-          <div class="footer-brand-slogan">堅持不懈．勇往直前 · 新林里里長候選人</div>
-          <p class="footer-brand-desc">
-            以設計美學、社群參與、務實福利為核心，<br />
-            為新林里帶來真正有感的里政服務。
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h4>快速導覽</h4>
-          <ul>
-            <li><a href="../index.html#lookup">地址查詢</a></li>
-            <li><a href="../xinlin-address/">門牌對照表</a></li>
-            <li><a href="../index.html#about">關於誌謙</a></li>
-            <li><a href="../index.html#policy">核心政見</a></li>
-            <li><a href="../whitepaper/">政策白皮書</a></li>
-            <li><a href="./">里民陳情</a></li>
-            <li><a href="../petition-board/">陳情處理進度</a></li>
-            <li><a href="../donate/">政治獻金</a></li>
-            <li><a href="../index.html#community">社群與聯絡</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>關注我們</h4>
-          <ul>
-            <li><a href="https://www.facebook.com/profile.php?id=61592284322183" target="_blank" rel="noopener noreferrer">Facebook 粉絲專頁</a></li>
-            <li><a href="https://lin.ee/Yxr8Nk2" target="_blank" rel="noopener noreferrer">LINE 官方帳號</a></li>
-          </ul>
-        </div>
-
-      </div>
-
-      <div class="footer-bottom">
-        <p>
-          © <span id="currentYear"></span> <strong>新林里里長參選人謝誌謙競選團隊</strong> · 新北市林口區新林里
-        </p>
-        <p style="color:var(--color-text-dim);font-size:0.75rem;">
-          本網站為競選用途，所有政見以實際公告為準
-        </p>
-      </div>
-
-    </div>
-  </footer>
-
-  <!-- 回到頂端按鈕 -->
-  <button class="scroll-top" id="scrollTopBtn" aria-label="回到頁面頂端">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <polyline points="18 15 12 9 6 15"></polyline>
-    </svg>
-  </button>
-
-  <script src="../js/subpage.js"></script>
+  <div data-site-footer>
+    <noscript>
+      <nav class="site-shell site-fallback" aria-label="站務連結">
+        <a href="../whitepaper/">競選政見原文</a>
+        <a href="../donate/">政治獻金收據查詢</a>
+      </nav>
+    </noscript>
+  </div>
   <script src="../js/address-lookup-data.js"></script>
   <script src="../js/address-lookup.js"></script>
   <script src="../js/case-photos.js"></script>

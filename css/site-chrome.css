@@ -1,0 +1,307 @@
+:root {
+  --site-ink: var(--color-primary);
+  --site-accent: var(--color-accent-2);
+  /* 對齊競選期導覽列的 .nav-container（max-width 1300px、左右 24px），
+     logo 才會與首頁 Hero 文字及各區塊內容切齊 */
+  --site-width: 1252px;
+  --site-gutter: 24px;
+  --nav-h: 70px;
+}
+
+:root[data-theme="dark"] {
+  --site-ink: #f0f5ff;
+  --site-accent: #9dc2ff;
+}
+
+body[data-page] {
+  overflow-x: clip;
+}
+
+.site-shell {
+  width: min(calc(100% - 2 * var(--site-gutter)), var(--site-width));
+  margin-inline: auto;
+}
+
+[data-site-header] {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-height: var(--nav-h);
+}
+
+body[data-page="home"] [data-site-header] {
+  margin-block-end: calc(-1 * var(--nav-h));
+}
+
+.site-header {
+  --header-ink: var(--site-ink);
+  --header-muted: var(--color-text-dim);
+  --header-gold: var(--color-gold-ink);
+  --header-accent: var(--site-accent);
+  --header-menu: var(--color-surface);
+  --header-border: var(--color-border);
+  --header-hover: color-mix(in srgb, var(--site-accent) 9%, var(--color-surface));
+  color: var(--header-ink);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--header-border);
+}
+
+[data-over-hero] .site-header {
+  --header-ink: #edf2ff;
+  --header-muted: #cbd7ee;
+  --header-gold: #f5d66b;
+  --header-accent: #fff;
+  --header-menu: #151e36;
+  --header-border: rgb(178 199 237 / .2);
+  --header-hover: rgb(205 221 255 / .13);
+  background: linear-gradient(180deg, rgb(8 13 30 / .56), transparent);
+  border-bottom-color: transparent;
+}
+
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+  min-height: calc(var(--nav-h) - 1px);
+}
+
+.site-brand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  color: var(--header-gold);
+  font-size: 1.2rem;
+  font-weight: 900;
+  line-height: 1.12;
+}
+
+.site-brand-detail {
+  display: block;
+  margin-block-start: 3px;
+  color: var(--header-muted);
+  font-size: .78rem;
+  font-weight: 500;
+}
+
+.site-primary-nav {
+  margin-inline-start: auto;
+}
+
+.site-primary-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+}
+
+.site-primary-nav a,
+.site-theme-toggle,
+.site-menu-toggle {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--header-ink);
+  background: transparent;
+  font: inherit;
+  font-weight: 650;
+}
+
+.site-primary-nav a:hover,
+.site-primary-nav [aria-current],
+.site-theme-toggle:hover,
+.site-menu-toggle:hover,
+.site-menu-toggle[aria-expanded="true"] {
+  color: var(--header-accent);
+  background: var(--header-hover);
+}
+
+.site-header-tools {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 4px;
+}
+
+.site-theme-toggle,
+.site-menu-toggle {
+  justify-content: center;
+  gap: 5px;
+  min-width: 44px;
+  cursor: pointer;
+}
+
+.site-theme-toggle {
+  width: 44px;
+  padding-inline: 0;
+  border: 1px solid var(--header-border);
+  border-radius: 50%;
+}
+
+.site-theme-toggle svg,
+.site-menu-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.site-menu-toggle,
+.site-theme-toggle .site-sun,
+.site-theme-toggle[aria-pressed="true"] .site-moon {
+  display: none;
+}
+
+.site-theme-toggle[aria-pressed="true"] .site-sun {
+  display: block;
+}
+
+.site-skip {
+  position: absolute;
+  top: 8px;
+  left: var(--site-gutter);
+  padding: 10px 16px;
+  transform: translateY(-160%);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--site-accent);
+  font-weight: 700;
+  z-index: 1;
+}
+
+.site-skip:focus {
+  transform: translateY(0);
+}
+
+.site-footer :focus-visible,
+.site-skip:focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 3px;
+}
+
+.site-header :focus-visible {
+  outline: 2px solid var(--header-accent);
+  outline-offset: 2px;
+}
+
+#main-content,
+[data-page] :is(#lookup, #caseLookup, #statusLookup, #about, #method, #community, #policy, #foundation, #hero, #transition, #office):target {
+  scroll-margin-top: calc(var(--nav-h) + 14px);
+}
+
+body[data-page] .page-head {
+  padding-block: clamp(28px, 5vw, 62px) clamp(28px, 5vw, 50px);
+}
+
+body[data-page] .service-directory {
+  padding-top: clamp(28px, 5vw, 62px);
+}
+
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-dim);
+  padding: 24px 0 30px;
+}
+
+.site-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+
+.site-footer-name {
+  display: inline-block;
+  color: var(--site-ink);
+  font-size: 1.05rem;
+  font-weight: 750;
+}
+
+.site-footer-inner p {
+  font-size: .86rem;
+}
+
+.site-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+
+.site-footer-links a {
+  display: inline-flex;
+  gap: 4px;
+  min-height: 44px;
+  align-items: center;
+  font-size: .93rem;
+}
+
+.site-footer-links a:hover {
+  color: var(--site-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-fallback {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding-block: 12px;
+  font-weight: 650;
+}
+
+.site-fallback a {
+  color: var(--site-accent);
+  text-decoration: underline;
+}
+
+[data-over-hero] .site-fallback a {
+  color: #edf2ff;
+}
+
+@media (max-width: 700px) {
+  :root {
+    --nav-h: 62px;
+  }
+
+  .site-header-inner {
+    justify-content: space-between;
+  }
+
+  .site-primary-nav {
+    position: absolute;
+    top: calc(var(--nav-h) - 1px);
+    inset-inline: 0;
+    display: none;
+    padding: 8px var(--site-gutter) 12px;
+    border-bottom: 1px solid var(--header-border);
+    background: var(--header-menu);
+    box-shadow: var(--shadow-card);
+  }
+
+  .site-primary-nav[data-open],
+  .site-primary-nav ul {
+    display: grid;
+  }
+
+  .site-menu-toggle {
+    display: flex;
+    padding-inline: 8px;
+  }
+
+  .site-theme-toggle {
+    padding-inline: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

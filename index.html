@@ -1,313 +1,91 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- 日夜主題：預設跟隨系統偏好（prefers-color-scheme）；使用者手動切換過後改以其選擇為準，並盡早執行避免閃爍 -->
-  <script>
-    (function () {
-      var storedTheme = localStorage.getItem('theme');
-      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (storedTheme === 'dark' || (storedTheme !== 'light' && prefersDark)) {
-        document.documentElement.setAttribute('data-theme', 'dark');
-      }
-    })();
-  </script>
-
-  <!-- SEO -->
-  <title>5 號謝誌謙 | 新林里首屆里長候選人 — 堅持不懈‧勇往直前</title>
-  <meta name="description" content="新林里首屆里長候選人，請支持 5 號謝誌謙。有人聽、有人管、有人回——每一件反映都有人追到底，不是里長權責的事也幫你找到對的門。親子共好、韌性社區、夜間安寧、綠意生活、空間活化、毛孩友善六大方向，從零打造新林里。" />
-  <meta name="keywords" content="謝誌謙, 5號謝誌謙, 新林里, 新林里里長, 首屆里長, 里長, 林口, 里長選舉, 2026, 南勢里" />
-  <meta name="author" content="謝誌謙競選團隊" />
-
-  <!-- Open Graph -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="js/site-theme.js"></script>
+  <title>新林里里民服務｜新北市林口區</title>
+  <meta name="description" content="新北市林口區新林里里民服務。查看最新公告、反映里內問題、追蹤案件進度、查詢門牌鄰別，以及聯絡謝誌謙。" />
   <link rel="canonical" href="https://newlinkou.com/" />
-  <meta property="og:url" content="https://newlinkou.com/" />
-  <meta property="og:title" content="5 號謝誌謙 | 新林里首屆里長候選人" />
-  <meta property="og:description" content="新林里里長請支持 5 號謝誌謙。堅持不懈·勇往直前 — 以社群參與、務實福利、設計美學，為新林里帶來改變。" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_TW" />
-  <meta property="og:site_name" content="謝誌謙 新林里里長候選人" />
-  <meta property="og:image" content="https://newlinkou.com/assets/images/001.jpg" />
-
-  <!-- Twitter / X Card -->
+  <meta property="og:site_name" content="新林里里民服務" />
+  <meta property="og:url" content="https://newlinkou.com/" />
+  <meta property="og:title" content="新林里里民服務｜新北市林口區" />
+  <meta property="og:description" content="查公告、反映里內問題、追蹤案件、查門牌與鄰別，或聯絡謝誌謙。" />
+  <meta property="og:image" content="https://newlinkou.com/assets/social/xinlin-service.jpg" />
+  <meta property="og:image:alt" content="新林國小校門及校園" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="5 號謝誌謙 | 新林里首屆里長候選人" />
-  <meta name="twitter:description" content="新林里里長請支持 5 號謝誌謙。堅持不懈‧勇往直前 — 以社群參與、務實福利、設計美學，為新林里帶來改變。" />
-  <meta name="twitter:image" content="https://newlinkou.com/assets/images/001.jpg" />
-
-  <!-- Schema.org 結構化資料 -->
+  <meta name="twitter:title" content="新林里里民服務｜新北市林口區" />
+  <meta name="twitter:description" content="新林里最新公告、里民服務、門牌鄰別查詢與聯絡資訊。" />
+  <meta name="twitter:image" content="https://newlinkou.com/assets/social/xinlin-service.jpg" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Person",
-        "@id": "https://newlinkou.com/#person",
-        "name": "謝誌謙",
-        "jobTitle": "新林里首屆里長候選人",
-        "description": "全職投入公共事務的在地青年，參選新北市林口區新林里首屆里長。現任新北市議員李宇翔辦公室設計總監，並擔任新林里內大樓社區管理委員會第十二屆主任委員，實踐大學媒體傳達設計學系畢業。",
-        "url": "https://newlinkou.com/",
-        "image": "https://newlinkou.com/assets/images/about-portrait.webp",
-        "email": "xinlinno1@gmail.com",
-        "telephone": "+886-968-013-131",
-        "nationality": "TW",
-        "alumniOf": {
-          "@type": "CollegeOrUniversity",
-          "name": "實踐大學媒體傳達設計學系"
-        },
-        "knowsAbout": [
-          "里政服務",
-          "社區公共托育",
-          "社區防災與韌性社區",
-          "夜間噪音與居住安寧",
-          "社區綠化與公共空間",
-          "里民陳情與跨局處協調",
-          "毛孩友善與社區治理",
-          "社區管理委員會治理",
-          "設計與視覺傳達"
-        ],
-        "knowsLanguage": ["zh-Hant", "zh-Hans"],
-        "homeLocation": { "@id": "https://newlinkou.com/#place" },
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "林口區新林里",
-          "addressRegion": "新北市",
-          "addressCountry": "TW"
-        },
-        "sameAs": [
-          "https://www.facebook.com/profile.php?id=61592284322183",
-          "https://lin.ee/Yxr8Nk2"
-        ]
-      },
-      {
         "@type": "WebSite",
         "@id": "https://newlinkou.com/#website",
-        "name": "謝誌謙 新林里里長候選人官方網站",
-        "alternateName": "新林里里長候選人 謝誌謙",
+        "name": "新林里里民服務",
         "url": "https://newlinkou.com/",
         "inLanguage": "zh-TW",
-        "dateModified": "2026-08-22",
-        "publisher": {
-          "@type": "Organization",
-          "name": "謝誌謙競選團隊",
-          "url": "https://newlinkou.com/"
-        },
-        "about": { "@id": "https://newlinkou.com/#place" },
-        "mainEntity": { "@id": "https://newlinkou.com/#person" }
+        "about": { "@id": "https://newlinkou.com/#place" }
       },
       {
         "@type": "Place",
         "@id": "https://newlinkou.com/#place",
-        "name": "新北市林口區新林里",
-        "alternateName": "新林里",
-        "description": "新林里是新北市林口區的行政區，於 2026 年 7 月自南勢里劃分獨立設立，共 23 鄰，位於林口新市鎮重劃區內，緊鄰三井 Outlet Park 林口與機場捷運 A9 林口站。2026 年地方選舉為新林里首屆里長選舉。",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "林口區新林里",
-          "addressRegion": "新北市",
-          "addressCountry": "TW"
-        },
-        "containedInPlace": {
-          "@type": "AdministrativeArea",
-          "name": "新北市林口區"
-        }
+        "name": "新北市林口區新林里"
       },
       {
-        "@type": "FAQPage",
-        "@id": "https://newlinkou.com/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "新林里在哪裡？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "新林里位於新北市林口區，是林口新市鎮重劃區內的行政區，於 2026 年 7 月自南勢里劃分獨立設立，共 23 鄰，緊鄰三井 Outlet Park 林口與機場捷運 A9 林口站。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "新林里是從哪個里分出來的？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "新林里於 2026 年 7 月自新北市林口區南勢里劃分獨立。因南勢里幅員過大、人口激增，市府將其部分區域劃出成立新林里，因此 2026 年的里長選舉為新林里首屆里長選舉。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "我家的地址屬於新林里嗎？屬於第幾鄰？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "可在 newlinkou.com 首頁的「新林里地址快速查詢」輸入完整門牌地址自動判定，或查閱 https://newlinkou.com/xinlin-address/ 的完整門牌鄰別對照表。資料依新北市「新林里轄鄰調整明細表」整理，共收錄 23 鄰、102 段門牌範圍。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "新林里首屆里長選舉什麼時候投票？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "新林里首屆里長選舉隨 2026 年地方公職人員選舉辦理，投票日為 2026 年 11 月 28 日（星期六）。實際投票時間與投票所地點以中央選舉委員會及新北市選舉委員會公告為準。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "謝誌謙是誰？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "謝誌謙是新北市林口區新林里首屆里長候選人，現居新林里。實踐大學媒體傳達設計學系畢業，現任新北市議員李宇翔辦公室設計總監，並擔任新林里內一處大樓社區管理委員會第十二屆主任委員。他以全職里長為訴求，沒有需要兼顧的公司或事業。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "謝誌謙的政見是什麼？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "謝誌謙的政見以里政工作方法為核心：有人聽——不論設籍里民或租屋住戶，反映問題的門永遠開著；有人管——每一件反映都有紀錄、有人追到底，進度全程可查；有人回——辦到、辦不到、卡在哪裡都說清楚，不是里長權責的事也幫里民找到對的門、一起爭取。在此之上有六大方向：親子共好、韌性社區、夜間安寧、綠意生活、空間活化、毛孩友善；白皮書中每一項都標示了「我上任就能做」與「我要去爭取」的權責分野。完整內容見政策白皮書 https://newlinkou.com/whitepaper/。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "新林里首屆里長要優先做哪些事？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "新林里是全新設立的里，首屆里長須從零建立基礎制度，包含五項優先工作：設立里辦公處（新北市已規劃自 116 年起為無活動中心的里提供每月 3 萬元租金補助，尚待市議會審議）、依規遴聘各鄰鄰長並建立志工編組、協助籌組新林里社區發展協會、申請並逐筆公開里基層工作經費、爭取新林國小旁「市場用地」整合開發以一次補齊公有市場與里民活動中心。"
-            }
-          }
-        ]
+        "@type": "Person",
+        "@id": "https://newlinkou.com/#person",
+        "name": "謝誌謙",
+        "jobTitle": "新林里里長當選人",
+        "url": "https://newlinkou.com/contact/#about"
       }
     ]
   }
   </script>
-
-  <!-- Google Fonts：僅請求實際使用的字重，並以非阻塞方式載入 -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@900&display=optional"
-    media="print" onload="this.media='all'" />
-  <noscript>
-    <link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@900&display=optional" />
-  </noscript>
-
-  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
-
-  <link rel="stylesheet" href="css/style.css?v=20261029-ballot-5-cutout" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" />
+  <link rel="preload" as="image" href="assets/images/001.webp" fetchpriority="high" />
+  <link rel="stylesheet" href="css/style.css?v=classic-20261203" />
+  <link rel="stylesheet" href="css/site-chrome.css?v=classic-20261203" />
+  <link rel="stylesheet" href="css/home-classic.css?v=classic-20261203" />
+  <script src="js/site-chrome.js?v=classic-20261203" defer></script>
+  <script src="js/address-lookup-data.js" defer></script>
+  <script src="js/address-lookup.js?v=service-20261130" defer></script>
+  <script src="js/main.js?v=classic-20261203" defer></script>
+  <script src="js/hero-ticker.js" defer></script>
 </head>
 
-<body>
+<body data-page="home">
+  <div data-site-header data-over-hero>
+    <noscript>
+      <nav class="site-shell site-fallback" aria-label="主要導覽">
+        <a href="./">新林里首頁</a>
+        <a href="news/">最新消息</a>
+        <a href="services/">里民服務</a>
+        <a href="progress/">里政進度</a>
+        <a href="contact/">聯絡我們</a>
+      </nav>
+    </noscript>
+  </div>
+
+  <main id="main-content" tabindex="-1">
 
   <!-- ══════════════════════════════════════
-       NAVBAR
-  ══════════════════════════════════════ -->
-  <nav id="navbar" class="navbar" role="navigation" aria-label="主要導覽">
-    <div class="nav-container">
-      <a href="#hero" class="nav-logo" aria-label="5 號謝誌謙，回到首頁">
-        <svg class="nav-logo-mark" viewBox="0 0 90.7 90.7" aria-hidden="true">
-          <rect x="0" y="85.7" width="90.7" height="5" fill="#4f8ef7" opacity="0.75" />
-          <polygon points="5,56.1 15.1,50.4 15.1,85.7 5,85.7" fill="#5a6478" />
-          <polygon points="22.7,33.4 32.8,27.7 32.8,85.7 22.7,85.7" fill="#5a6478" />
-          <polygon points="40.3,5.7 50.4,0 50.4,85.7 40.3,85.7" fill="#f5c842" />
-          <polygon points="58,37.8 68,43.5 68,85.7 58,85.7" fill="#5a6478" />
-          <polygon points="75.6,58 85.7,63.6 85.7,85.7 75.6,85.7" fill="#5a6478" />
-        </svg>
-        <span class="nav-logo-text">
-          <span class="nav-logo-name"><span class="ballot-number ballot-number--nav" aria-hidden="true">5</span>謝誌謙</span>
-          <span class="nav-logo-sub">新林里里長候選人</span>
-        </span>
-      </a>
-      <div class="nav-right">
-        <ul class="nav-links" id="navLinks" role="list">
-          <li class="nav-item-has-sub">
-            <button type="button" class="nav-link nav-sub-toggle" id="navLookupToggle" aria-expanded="false"
-              aria-controls="navLookupSub">
-              地址查詢
-              <svg class="nav-sub-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </button>
-            <ul class="nav-sub" id="navLookupSub" role="list">
-              <li><a href="#lookup" class="nav-sub-link">快速查詢</a></li>
-              <li><a href="xinlin-address/" class="nav-sub-link">門牌對照表</a></li>
-            </ul>
-          </li>
-          <li><a href="#about" class="nav-link">關於誌謙</a></li>
-          <li class="nav-item-has-sub">
-            <button type="button" class="nav-link nav-sub-toggle" id="navPolicyToggle" aria-expanded="false"
-              aria-controls="navPolicySub">
-              政見主張
-              <svg class="nav-sub-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </button>
-            <ul class="nav-sub" id="navPolicySub" role="list">
-              <li><a href="#method" class="nav-sub-link">我怎麼做事</a></li>
-              <li><a href="#policy" class="nav-sub-link">核心政見</a></li>
-              <li><a href="#foundation" class="nav-sub-link">第一件事</a></li>
-              <li><a href="whitepaper/" class="nav-sub-link">政策白皮書</a></li>
-            </ul>
-          </li>
-          <li class="nav-item-has-sub">
-            <button type="button" class="nav-link nav-sub-toggle" id="navPetitionToggle" aria-expanded="false"
-              aria-controls="navPetitionSub">
-              里民陳情
-              <svg class="nav-sub-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </button>
-            <ul class="nav-sub" id="navPetitionSub" role="list">
-              <li><a href="petition/" class="nav-sub-link">我要陳情</a></li>
-              <li><a href="petition/#caseLookup" class="nav-sub-link">進度查詢</a></li>
-              <li><a href="petition-board/" class="nav-sub-link">公開進度</a></li>
-            </ul>
-          </li>
-          <li><a href="donate/" class="nav-link">政治獻金</a></li>
-          <li><a href="#community" class="nav-link">社群與聯絡</a></li>
-        </ul>
-        <button class="theme-toggle" id="themeToggle" aria-label="切換深色／淺色模式" aria-pressed="false">
-          <svg class="icon theme-toggle-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path
-              d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
-          </svg>
-          <svg class="icon theme-toggle-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2" />
-            <path d="M12 20v2" />
-            <path d="m4.93 4.93 1.41 1.41" />
-            <path d="m17.66 17.66 1.41 1.41" />
-            <path d="M2 12h2" />
-            <path d="M20 12h2" />
-            <path d="m6.34 17.66-1.41 1.41" />
-            <path d="m19.07 4.93-1.41 1.41" />
-          </svg>
-        </button>
-        <button class="nav-toggle" id="navToggle" aria-label="開啟選單" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- ══════════════════════════════════════
-       HERO
+       HERO（沿用競選期版型：夜景輪播＋星點＋人像＋打字機）
   ══════════════════════════════════════ -->
   <section id="hero" class="hero" aria-label="首頁英雄區">
     <div class="hero-bg" role="presentation">
       <!-- 輪播圖 1：三井 Outlet Park 林口夜景（首屏立即載入） -->
       <div class="hero-bg-slide active" style="background-image:url('assets/images/001.webp')"></div>
       <!-- 輪播圖 2-4：延後載入，避免與首屏渲染搶頻寬 -->
-      <!-- 輪播圖 2：林口重劃區空拍日景 -->
       <div class="hero-bg-slide" data-bg="assets/images/002.webp"></div>
-      <!-- 輪播圖 3：社區街景夜櫻 -->
       <div class="hero-bg-slide" data-bg="assets/images/003.webp"></div>
-      <!-- 輪播圖 4：新林國民小學 -->
       <div class="hero-bg-slide" data-bg="assets/images/004.webp"></div>
     </div>
     <div class="hero-overlay" role="presentation"></div>
@@ -315,10 +93,9 @@
 
     <div class="hero-inner">
       <div class="hero-content">
-        <div class="hero-badge" role="note">11.28（六）新林里里長請投</div>
+        <div class="hero-badge" role="note">新林里里長當選人</div>
 
-        <h1 class="hero-name" aria-label="5 號謝誌謙">
-          <span class="ballot-number ballot-number--hero" aria-hidden="true">5</span>
+        <h1 class="hero-name">
           <span class="hero-name-text">謝誌謙</span>
         </h1>
 
@@ -327,12 +104,11 @@
         </p>
 
         <p class="hero-sub">
-          有人聽 × 有人管 × 有人回<br />
-          讓有經驗的青年為新林里帶來真正有感的服務
+          新林里里民服務<br />
+          反映問題、追蹤案件、查詢鄰別，都從這裡開始
         </p>
 
-        <!-- FB 與 LINE：使用品牌色實心圓角按鈕 -->
-        <p class="hero-follow-lead">追蹤誌謙，掌握第一手競選動態</p>
+        <p class="hero-follow-lead">追蹤誌謙，掌握新林里第一手消息</p>
         <div class="hero-actions">
           <a href="https://www.facebook.com/profile.php?id=61592284322183" class="btn btn-fb" id="hero-cta-fb"
             target="_blank" rel="noopener noreferrer" aria-label="追蹤謝誌謙 Facebook 粉絲專頁">
@@ -350,18 +126,16 @@
           </a>
         </div>
 
-        <!-- 政治獻金專戶狀態：2026-08-24 監察院許可函送達，已切換為正式的捐款入口。
-             圖示同步從「等待中」的時鐘換成打勾，狀態改變時視覺也要跟著改變。 -->
-        <a href="donate/" class="hero-notice" id="hero-donate-notice">
+        <!-- 原本是政治獻金專戶告示；選後改為交接公告入口 -->
+        <a href="news/#transition" class="hero-notice" id="hero-transition-notice">
           <span class="hero-notice-text">
-            <!-- 圖示放在文字流裡：手機版換行時它會跟著第一行走，不會自己孤零零佔一列 -->
             <svg class="hero-notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" />
-              <path d="m8.5 12.5 2.5 2.5 4.5-5" />
-            </svg><strong>政治獻金專戶已取得監察院許可</strong>，即日起可以收受捐款
+              <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+              <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
+            </svg><strong>交接公告</strong>：當選致謝與交接期間的服務安排
           </span>
-          <span class="hero-notice-more" aria-hidden="true">了解詳情 →</span>
+          <span class="hero-notice-more" aria-hidden="true">看公告 →</span>
         </a>
 
         <div class="hero-scroll-hint" aria-hidden="true">
@@ -370,7 +144,6 @@
         </div>
       </div>
 
-      <!-- 候選人照片：柔邊淡出 WebP，右側／底部對齊 -->
       <div class="hero-photo">
         <img src="assets/images/hero-portrait.webp" alt="" class="hero-photo-img" width="1450" height="1840"
           loading="eager" fetchpriority="high" decoding="async" />
@@ -387,6 +160,97 @@
   </section>
 
   <!-- ══════════════════════════════════════
+       NEWS（交接公告，沿用「新林里的由來」橫幅版型）
+  ══════════════════════════════════════ -->
+  <section id="news" class="origin" aria-label="最新消息">
+    <div class="container">
+      <div class="origin-inner reveal">
+        <div class="origin-label">交接公告</div>
+        <h2 class="origin-title">謝謝新林里<em>鄉親的信任</em></h2>
+        <p class="origin-text">
+          接下來我會把交接與服務安排整理在本站，讓大家知道有事情可以找誰、服務資訊去哪裡查。
+          交接期間仍可查詢鄰別與既有案件，也可以透過服務電話或 LINE 聯絡我；
+          正式里辦公處的地點與服務時段確認後，會第一時間公告。
+        </p>
+        <p class="origin-bridge">
+          <a href="news/#transition" class="home-link">看完整交接說明 →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SERVICES（里民服務，沿用社群卡片版型）
+  ══════════════════════════════════════ -->
+  <section id="services" class="section community home-services" aria-label="里民服務">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">里民服務</div>
+        <h2 class="section-title">里內有狀況<br /><em>直接告訴我</em></h2>
+        <p class="lookup-intro">
+          路燈不亮、路面坑洞、水溝堵塞、垃圾沒清——拍張照、填三個欄位就能送出，
+          之後用案件編號隨時查進度。
+        </p>
+      </div>
+
+      <ul class="community-grid" aria-label="里民服務項目">
+
+        <li><a href="petition/" class="community-card reveal">
+            <svg class="icon community-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
+              <path d="M12 7v4" />
+              <path d="M12 15h.01" />
+            </svg>
+            <h3>反映里內問題</h3>
+            <p>道路、路燈、排水、環境——需要追蹤與協調的一般里政案件</p>
+            <span class="community-card-cta">我要反映 →</span>
+          </a></li>
+
+        <li><a href="petition/#caseLookup" class="community-card reveal">
+            <svg class="icon community-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+              <path d="m9 14 2 2 4-4" />
+            </svg>
+            <h3>查我的案件</h3>
+            <p>輸入送出時拿到的案件編號與查詢碼，看目前處理到哪一步</p>
+            <span class="community-card-cta">查詢進度 →</span>
+          </a></li>
+
+        <li><a href="petition-board/" class="community-card reveal">
+            <svg class="icon community-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="7" height="9" x="3" y="3" rx="1" />
+              <rect width="7" height="5" x="14" y="3" rx="1" />
+              <rect width="7" height="9" x="14" y="12" rx="1" />
+              <rect width="7" height="5" x="3" y="16" rx="1" />
+            </svg>
+            <h3>公開陳情進度</h3>
+            <p>已公開案件的去識別化摘要與處理狀態，辦到哪裡大家都看得到</p>
+            <span class="community-card-cta">看進度看板 →</span>
+          </a></li>
+
+        <li><a href="contact/" class="community-card reveal">
+            <svg class="icon community-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
+            </svg>
+            <h3>聯絡里長</h3>
+            <p>電話、LINE 與服務地點，來訪前請先來電確認</p>
+            <span class="community-card-cta">聯絡方式 →</span>
+          </a></li>
+
+      </ul>
+
+      <p class="home-emergency reveal">
+        緊急狀況請直接撥打電話：火災、救護 <strong>119</strong>　刑案、危險狀況 <strong>110</strong>　路樹倒塌等立即危害 <strong>1999</strong>
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
        LOOKUP（地址快速查詢）
   ══════════════════════════════════════ -->
   <section id="lookup" class="section lookup" aria-label="新林里地址快速查詢">
@@ -398,7 +262,7 @@
         </h2>
         <p class="lookup-intro">
           新林里是最近才從南勢里分出的新里，鄰界也重新調整過。
-          輸入完整門牌地址，馬上確認你家是否在新林里的範圍內。
+          輸入完整門牌地址，馬上確認你家是否在新林里的範圍內，以及屬於第幾鄰。
         </p>
       </div>
 
@@ -458,125 +322,11 @@
   </section>
 
   <!-- ══════════════════════════════════════
-       ABOUT
-  ══════════════════════════════════════ -->
-  <section id="about" class="section about" aria-label="關於謝誌謙">
-    <div class="container">
-      <div class="about-grid">
-
-        <!-- 視覺欄 -->
-        <div class="about-visual reveal">
-          <div class="about-photo-frame">
-            <img src="assets/images/about-portrait.webp" alt="謝誌謙" class="about-photo" loading="lazy" />
-          </div>
-          <div class="about-stats" role="list" aria-label="候選人信任感標章">
-            <div class="stat" role="listitem">
-              <svg class="icon stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path
-                  d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" />
-                <circle cx="12" cy="8" r="6" />
-              </svg>
-              <span class="stat-label">社區主委<br />實績</span>
-            </div>
-            <div class="stat" role="listitem">
-              <svg class="icon stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m16 11 2 2 4-4" />
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                <circle cx="9" cy="7" r="4" />
-              </svg>
-              <span class="stat-label">服務經驗<br />選民優先</span>
-            </div>
-            <div class="stat" role="listitem">
-              <svg class="icon stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m11 17 2 2a1 1 0 1 0 3-3" />
-                <path
-                  d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" />
-                <path d="m21 3 1 11h-2" />
-                <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" />
-                <path d="M3 4h8" />
-              </svg>
-              <span class="stat-label">全職里長<br />承諾</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 文字欄 -->
-        <div class="about-content reveal reveal-delay-1">
-          <div class="section-label">關於未來的新林里里長</div>
-          <h2 class="section-title">
-            需要的不只是服務<br /><em>還需要設計思維</em>
-          </h2>
-          <div class="about-facts-heading">學歷</div>
-          <ul class="about-facts" role="list" aria-label="學歷">
-            <li class="about-fact">
-              <span class="about-fact-text">實踐大學媒體傳達設計學系．學士</span>
-            </li>
-          </ul>
-          <div class="about-facts-heading">經歷</div>
-          <ul class="about-facts" role="list" aria-label="經歷">
-            <li class="about-fact">
-              <span class="about-fact-text">麗江清久第十二屆管理委員會．主委</span>
-            </li>
-            <li class="about-fact">
-              <span class="about-fact-text">新北市議員李宇翔辦公室．設計總監</span>
-            </li>
-            <li class="about-fact">
-              <span class="about-fact-text">台灣北海民主韌性協會．理事</span>
-            </li>
-            <li class="about-fact">
-              <span class="about-fact-text">新北市小飛俠之友會．設計總監</span>
-            </li>
-            <li class="about-fact">
-              <span class="about-fact-text">林口防災自訓團．團員</span>
-            </li>
-            <li class="about-fact">
-              <span class="about-fact-text">南勢國小導護志工．2021 年起</span>
-            </li>
-          </ul>
-          <p class="about-text about-commitment">
-            當選後我將擔任一位<strong>全職里長</strong>，把所有時間與資源都投入新林里的公共事務。里長的服務時間不該只有上班日的白天 — 這是我最基本也最重要的承諾。
-          </p>
-          <a href="#policy" class="btn btn-outline about-cta" id="about-cta-policy">看看我為新林里準備的政見 →</a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════════
-       ORIGIN（新林里的由來）
-       白皮書「貳、為什麼新林里需要全新的改變？」的濃縮版。
-       首頁原本從「關於誌謙」直接接到政見，少了這一拍，
-       六大政見讀起來會像任何地方都能開的支票。
-       刻意不給 id：沒有導覽列連結指向這裡，
-       給了反而會讓 updateActiveNav() 在捲過時清掉「關於誌謙」的高亮。
-  ══════════════════════════════════════ -->
-  <section class="origin" aria-label="新林里的由來">
-    <div class="container">
-      <div class="origin-inner reveal">
-        <div class="origin-label">2026 年 7 月成立</div>
-        <h2 class="origin-title">這是一個<em>新劃分出來的里</em></h2>
-        <p class="origin-text">
-          新林里於 2026 年 7 月自南勢里劃分獨立，全里共 23 鄰。
-          首屆里長面對的不是接手一套既有制度，而是把一個里重新建立起來。
-        </p>
-        <p class="origin-bridge">
-          所以在談我要做哪些事之前，<strong>先講我會怎麼對待你的問題。</strong>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════════
        METHOD（我怎麼做事）
-       白皮書「貳、我怎麼做事」的濃縮版，也是整份政見的主角。
-       六大政見刻意排在這一段之後：先讓人知道「問題進來以後會怎麼被對待」，
-       後面的方向承諾才不會讀成任何地方都能開的支票。
+       競選期的工作方法，當選後依然是服務原則，原文保留。
   ══════════════════════════════════════ -->
   <section id="method" class="section method" aria-label="我怎麼做事">
+    <span id="policy" aria-hidden="true"></span>
     <div class="container">
       <div class="section-header reveal">
         <div class="section-label">我怎麼做事</div>
@@ -641,179 +391,26 @@
   </section>
 
   <!-- ══════════════════════════════════════
-       POLICY
+       FOUNDATION（首屆里務進度，沿用「新林里的第一件事」時間軸）
   ══════════════════════════════════════ -->
-  <section id="policy" class="section policy" aria-label="六大核心政見">
+  <section id="foundation" class="section vision" aria-label="首屆里務進度">
     <div class="container">
       <div class="section-header reveal">
-        <div class="section-label">六大核心政見</div>
-        <h2 class="section-title">
-          而這六件事，<br /><em>我會盯著不放</em>
-        </h2>
-      </div>
-
-      <ul class="policy-grid" aria-label="政見列表">
-
-        <!-- 政見 01 -->
-        <li class="policy-card" id="policy-1">
-          <div class="policy-card-num" aria-hidden="true">01</div>
-          <svg class="icon policy-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5" />
-            <path d="M15 12h.01" />
-            <path
-              d="M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1" />
-            <path d="M9 12h.01" />
-          </svg>
-          <div class="policy-card-title-bar" aria-hidden="true"></div>
-          <h3 class="policy-card-title">親子共好</h3>
-          <p class="policy-card-sub">讓孩子在新林里安心長大</p>
-          <div class="policy-card-body">
-            <ul>
-              <li>學前照顧的量能，還沒跟上人口成長的速度</li>
-              <li>托育與共學資訊主動送到家長手上</li>
-              <li>上下學那段路，孩子要走得安全</li>
-            </ul>
-          </div>
-        </li>
-
-        <!-- 政見 02 -->
-        <li class="policy-card" id="policy-2">
-          <div class="policy-card-num" aria-hidden="true">02</div>
-          <svg class="icon policy-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path
-              d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
-            <path d="m9 12 2 2 4-4" />
-          </svg>
-          <div class="policy-card-title-bar" aria-hidden="true"></div>
-          <h3 class="policy-card-title">韌性社區</h3>
-          <p class="policy-card-sub">讓高樓住得安心</p>
-          <div class="policy-card-body">
-            <ul>
-              <li>電梯一停，高樓層就是孤島</li>
-              <li>各棟管委會串起來，緊急時刻有人接得上</li>
-              <li>防災不能只是宣導，要真的練過</li>
-            </ul>
-          </div>
-        </li>
-
-        <!-- 政見 03 -->
-        <li class="policy-card" id="policy-3">
-          <div class="policy-card-num" aria-hidden="true">03</div>
-          <svg class="icon policy-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path
-              d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
-            <line x1="22" x2="16" y1="9" y2="15" />
-            <line x1="16" x2="22" y1="9" y2="15" />
-          </svg>
-          <div class="policy-card-title-bar" aria-hidden="true"></div>
-          <h3 class="policy-card-title">夜間安寧</h3>
-          <p class="policy-card-sub">讓夜晚真正安靜下來</p>
-          <div class="policy-card-body">
-            <ul>
-              <li>深夜的引擎聲，不該是「忍一忍就過去」</li>
-              <li>把零星的抱怨，變成有數據的正式陳情</li>
-              <li>睡得著，是一個家住得下去的基本條件</li>
-            </ul>
-          </div>
-        </li>
-
-        <!-- 政見 04 -->
-        <li class="policy-card" id="policy-4">
-          <div class="policy-card-num" aria-hidden="true">04</div>
-          <svg class="icon policy-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
-          </svg>
-          <div class="policy-card-title-bar" aria-hidden="true"></div>
-          <h3 class="policy-card-title">綠意生活</h3>
-          <p class="policy-card-sub">讓走出家門是舒服的</p>
-          <div class="policy-card-body">
-            <ul>
-              <li>路開得很寬，卻沒有樹蔭可以走</li>
-              <li>公園要有得玩、有得遮陽、停得了車</li>
-              <li>種下去的樹，要有人長期照顧</li>
-            </ul>
-          </div>
-        </li>
-
-        <!-- 政見 05 -->
-        <li class="policy-card" id="policy-5">
-          <div class="policy-card-num" aria-hidden="true">05</div>
-          <svg class="icon policy-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M13 4h3a2 2 0 0 1 2 2v14" />
-            <path d="M2 20h3" />
-            <path d="M13 20h9" />
-            <path d="M10 12v.01" />
-            <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5.442 20.1a1 1 0 0 1-.442-.83V5.7a1 1 0 0 1 .74-.965l6-1.667A1 1 0 0 1 13 4.026z" />
-          </svg>
-          <div class="policy-card-title-bar" aria-hidden="true"></div>
-          <h3 class="policy-card-title">空間活化</h3>
-          <p class="policy-card-sub">讓閒置的空間動起來</p>
-          <div class="policy-card-body">
-            <ul>
-              <li>會議室一年開不了幾次，宴會廳大半時間鎖著</li>
-              <li>閒置公設變成共學、關懷與親子空間</li>
-              <li>程序走對，好意才不會變成違規</li>
-            </ul>
-          </div>
-        </li>
-
-        <!-- 政見 06 -->
-        <li class="policy-card" id="policy-6">
-          <div class="policy-card-num" aria-hidden="true">06</div>
-          <svg class="icon policy-card-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path
-              d="m20.726,18.629c.283.486.39,1.062.3,1.623l-.197,1.225c-.235,1.462-1.48,2.524-2.962,2.524h-4.867c-.552,0-1-.448-1-1s.448-1,1-1h4.867c.494,0,.909-.354.987-.841l.197-1.224c.017-.106-.002-.209-.054-.3-1.015-1.745-1.069-2.172-1.095-2.377-.14-1.106-.662-1.792-1.747-2.295-.059-.027-1.905-.963-2.604-.963-.798,0-1.256.22-1.261.222-3.025,1.781-5.918,4.108-6.257,8.849-.038.527-.477.929-.997.929-.024,0-.048,0-.072-.002-.551-.04-.966-.518-.926-1.069.409-5.711,4.11-8.589,7.29-10.458.061-.033.292-.152.673-.262v-.209c0-1.256.772-2.495,1.867-2.942.543-.222,1.133.221,1.133.807v2.405c.726.237,1.996.878,1.996.878,1.693.784,2.666,2.083,2.891,3.858h0s.107.364.839,1.622Zm.774-12.629h-.227c-.829,0-1.609-.365-2.14-1.002l-.229-.275c-.912-1.094-2.251-1.722-3.676-1.722h-1.227V.865c0-.586-.59-1.029-1.133-.807-1.095.447-1.867,1.686-1.867,2.942v.706l-2.57,3.998c-.924,1.438-2.497,2.296-4.206,2.296H1c-.552,0-1,.448-1,1s.448,1,1,1h3.224c2.393,0,4.595-1.202,5.889-3.215l2.433-3.785h2.681c.829,0,1.609.365,2.14,1.002l.229.275c.912,1.094,2.251,1.722,3.676,1.722h.227c.276,0,.5.224.5.5v.5c0,1.068-.575,2.064-1.5,2.599-.478.276-.642.888-.365,1.366.186.321.521.5.867.5.17,0,.342-.043.5-.134,1.542-.892,2.5-2.551,2.5-4.331v-.5c0-1.378-1.122-2.5-2.5-2.5Z" />
-          </svg>
-          <div class="policy-card-title-bar" aria-hidden="true"></div>
-          <h3 class="policy-card-title">毛孩友善</h3>
-          <p class="policy-card-sub">讓人與毛孩都住得自在</p>
-          <div class="policy-card-body">
-            <ul>
-              <li>高樓裡，養寵與不養寵的住戶都不太自在</li>
-              <li>清楚合理的規約，取代動輒投訴</li>
-              <li>毛孩走失，整個社區一起幫忙找</li>
-            </ul>
-          </div>
-        </li>
-      </ul>
-
-      <div class="policy-more reveal">
-        <p class="policy-more-text">
-          這六項在政策白皮書裡都逐條標示了「我上任就能做」與「我要去爭取」的權責分野 ——
-          不含糊帶過，也不承諾里長做不到的事。
-        </p>
-        <a href="whitepaper/" class="btn btn-outline policy-more-cta">讀完整版政策白皮書 →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════════
-       FOUNDATION（新林里的第一件事）
-  ══════════════════════════════════════ -->
-  <section id="foundation" class="section vision" aria-label="新林里的第一件事">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-label">新林里的第一件事</div>
+        <div class="section-label">首屆里務進度</div>
         <h2 class="section-title">
           把一個里<br /><em>從零蓋起來</em>
         </h2>
-        <p
-          style="color:var(--color-text-dim);font-size:.95rem;margin-top:12px;max-width:560px;margin-inline:auto;line-height:1.85;">
-          新林里是 2026 年 7 月才劃分出的全新行政區，首屆里長要做的不只是服務，更是從無到有建立一個里的基礎制度 —— 這是新林里美好未來的起點。
+        <p class="lookup-intro home-section-lead">
+          新林里是 2026 年 7 月才劃分出的全新行政區，首屆里長要做的不只是服務，更是從無到有建立一個里的基礎制度。
+          以下五項是上任後優先推動的工作，各項的進度與下一步都會公開在里政進度頁。
         </p>
       </div>
 
       <div class="vision-group-label reveal">上任優先推動</div>
 
-      <div class="vision-timeline" role="list" aria-label="建置工程項目">
+      <div class="vision-timeline" role="list" aria-label="首屆優先工作項目">
 
-        <div class="vision-item reveal" role="listitem">
+        <a href="progress/#office" class="vision-item reveal" role="listitem">
           <div class="vision-icon" aria-hidden="true">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
@@ -826,11 +423,11 @@
           </div>
           <div class="vision-content">
             <h3>設立里辦公處</h3>
-            <p>爭取固定服務空間，讓新林里從第一天起就有里辦公室、找得到人辦事。</p>
+            <p>爭取固定服務空間，讓新林里有里辦公室、找得到人辦事。</p>
           </div>
-        </div>
+        </a>
 
-        <div class="vision-item reveal" role="listitem">
+        <a href="progress/#neighborhood" class="vision-item reveal" role="listitem">
           <div class="vision-icon" aria-hidden="true">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
@@ -844,9 +441,9 @@
             <h3>遴聘各鄰鄰長，建立志工編組</h3>
             <p>補齊新林里從零開始的基層人力網絡，讓守望相助、環保志工不再是空白。</p>
           </div>
-        </div>
+        </a>
 
-        <div class="vision-item reveal" role="listitem">
+        <a href="progress/#association" class="vision-item reveal" role="listitem">
           <div class="vision-icon" aria-hidden="true">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
@@ -862,9 +459,9 @@
             <h3>協助籌組社區發展協會</h3>
             <p>補齊新林里申請公部門資源、辦理在地活動的法定管道，讓社區發展真正站穩腳步。</p>
           </div>
-        </div>
+        </a>
 
-        <div class="vision-item reveal" role="listitem">
+        <a href="progress/#transparency" class="vision-item reveal" role="listitem">
           <div class="vision-icon" aria-hidden="true">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
@@ -876,11 +473,11 @@
           </div>
           <div class="vision-content">
             <h3>數位透明里政</h3>
-            <p>里經費逐筆公開、會勘進度全程可查，讓新林里的里政從第一天起就完全公開透明。</p>
+            <p>里經費逐筆公開、會勘進度全程可查，讓新林里的里政公開透明。</p>
           </div>
-        </div>
+        </a>
 
-        <div class="vision-item reveal" role="listitem">
+        <a href="progress/#market" class="vision-item reveal" role="listitem">
           <div class="vision-icon" aria-hidden="true">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
@@ -892,62 +489,99 @@
           </div>
           <div class="vision-content">
             <h3>爭取新林國小旁「市場用地」整合開發</h3>
-            <p>爭取「市場用地」整合開發，一次補齊公有市場、未來里民活動中心與里辦公室三大需求。</p>
+            <p>就公有市場、里民活動中心與里辦公空間的構想，向權責單位了解可行性。</p>
           </div>
-        </div>
+        </a>
 
       </div>
 
-      <div class="vision-group-label reveal">堅持不懈‧勇往直前 · 任期內的長遠願景</div>
+      <div class="home-cta-row reveal">
+        <a href="progress/" class="btn btn-outline">看各項目前進度 →</a>
+      </div>
+    </div>
+  </section>
 
-      <div class="vision-timeline" role="list" aria-label="願景項目">
+  <!-- ══════════════════════════════════════
+       ABOUT
+  ══════════════════════════════════════ -->
+  <section id="about" class="section about" aria-label="關於謝誌謙">
+    <div class="container">
+      <div class="about-grid">
 
-        <div class="vision-item reveal" role="listitem">
-          <div class="vision-icon" aria-hidden="true">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path d="M10 18v-7" />
-              <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" />
-              <path d="M14 18v-7" />
-              <path d="M18 18v-7" />
-              <path d="M3 22h18" />
-              <path d="M6 18v-7" />
-            </svg>
+        <div class="about-visual reveal">
+          <div class="about-photo-frame">
+            <img src="assets/images/about-portrait.webp" alt="謝誌謙" class="about-photo" loading="lazy" />
           </div>
-          <div class="vision-content">
-            <h3>打造地方品牌</h3>
-            <p>打造新林里專屬的視覺識別與地方品牌，辦理里慶、市集等活動，讓大家以「新林人」為榮。</p>
+          <div class="about-stats" role="list" aria-label="里長信任感標章">
+            <div class="stat" role="listitem">
+              <svg class="icon stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path
+                  d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" />
+                <circle cx="12" cy="8" r="6" />
+              </svg>
+              <span class="stat-label">社區主委<br />實績</span>
+            </div>
+            <div class="stat" role="listitem">
+              <svg class="icon stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m16 11 2 2 4-4" />
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+              </svg>
+              <span class="stat-label">服務經驗<br />里民優先</span>
+            </div>
+            <div class="stat" role="listitem">
+              <svg class="icon stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m11 17 2 2a1 1 0 1 0 3-3" />
+                <path
+                  d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" />
+                <path d="m21 3 1 11h-2" />
+                <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" />
+                <path d="M3 4h8" />
+              </svg>
+              <span class="stat-label">全職里長<br />承諾</span>
+            </div>
           </div>
         </div>
 
-        <div class="vision-item reveal" role="listitem">
-          <div class="vision-icon" aria-hidden="true">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path
-                d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
-            </svg>
-          </div>
-          <div class="vision-content">
-            <h3>跨世代情感連結</h3>
-            <p>讓年輕家庭、銀髮長輩與新住民真正相識，讓「鄰居」成為「夥伴」。</p>
-          </div>
-        </div>
-
-        <div class="vision-item reveal" role="listitem">
-          <div class="vision-icon" aria-hidden="true">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path d="m12.296 3.464 3.02 3.956" />
-              <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" />
-              <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-              <path d="m6.18 5.276 3.1 3.899" />
-            </svg>
-          </div>
-          <div class="vision-content">
-            <h3>讓在地青年接軌 AI 新產業</h3>
-            <p>推動東森林口 AI 智慧園區優先媒合在地青年 AI 實習與就業機會，讓新林里居民也能共享這座新科技聚落的榮景。</p>
-          </div>
+        <div class="about-content reveal reveal-delay-1">
+          <div class="section-label">認識新林里里長</div>
+          <h2 class="section-title">
+            需要的不只是服務<br /><em>還需要設計思維</em>
+          </h2>
+          <div class="about-facts-heading">學歷</div>
+          <ul class="about-facts" role="list" aria-label="學歷">
+            <li class="about-fact">
+              <span class="about-fact-text">實踐大學媒體傳達設計學系．學士</span>
+            </li>
+          </ul>
+          <div class="about-facts-heading">經歷</div>
+          <ul class="about-facts" role="list" aria-label="經歷">
+            <li class="about-fact">
+              <span class="about-fact-text">麗江清久第十二屆管理委員會．主委</span>
+            </li>
+            <li class="about-fact">
+              <span class="about-fact-text">新北市議員李宇翔辦公室．設計總監</span>
+            </li>
+            <li class="about-fact">
+              <span class="about-fact-text">台灣北海民主韌性協會．理事</span>
+            </li>
+            <li class="about-fact">
+              <span class="about-fact-text">新北市小飛俠之友會．設計總監</span>
+            </li>
+            <li class="about-fact">
+              <span class="about-fact-text">林口防災自訓團．團員</span>
+            </li>
+            <li class="about-fact">
+              <span class="about-fact-text">南勢國小導護志工．2021 年起</span>
+            </li>
+          </ul>
+          <p class="about-text about-commitment">
+            就職後我將擔任一位<strong>全職里長</strong>，把所有時間與資源都投入新林里的公共事務。里長的服務時間不該只有上班日的白天 — 這是我最基本也最重要的承諾。
+          </p>
+          <a href="whitepaper/" class="btn btn-outline about-cta" id="about-cta-whitepaper">閱讀競選政見原文 →</a>
         </div>
 
       </div>
@@ -976,7 +610,7 @@
               <rect width="8" height="4" x="10" y="6" rx="1" />
             </svg>
             <h3>Facebook 粉絲專頁</h3>
-            <p>服務相關圖文與各項動態，隨時掌握第一手消息</p>
+            <p>里務公告、活動與服務動態，隨時掌握第一手消息</p>
             <span class="community-card-cta">前往按讚 →</span>
           </a></li>
 
@@ -987,23 +621,10 @@
               <path
                 d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
             </svg>
-            <h3>加我 LINE官方帳號好友</h3>
-            <p>加入好友即時掌握競選動態，也能隨時溝通反映您的意見</p>
+            <h3>加我 LINE 官方帳號好友</h3>
+            <p>即時收到里務公告，也能隨時反映您的意見</p>
             <span class="community-card-cta">加入好友 →</span>
           </a></li>
-
-        <!-- <li><a href="https://line.me/ti/g2/knwlDdK2_4xCMzDT8OH-Smn_2Ma4bDt9DffU7g?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default"
-          class="community-card reveal" target="_blank" rel="noopener noreferrer"
-          aria-label="加入「林口/新林里+力行里大小事」LINE 社群">
-          <svg class="icon community-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 21a8 8 0 0 0-16 0" />
-            <circle cx="10" cy="8" r="5" />
-            <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" />
-          </svg>
-          <h3>加入新林里 LINE 社群</h3>
-          <p>加入「林口/新林里＋力行里大小事」，跟鄰居一起關心社區大小事</p>
-          <span class="community-card-cta">加入社群 →</span>
-        </a></li> -->
 
       </ul>
 
@@ -1052,7 +673,7 @@
               </svg>
             </div>
             <div>
-              <div class="contact-item-label">服務處位置</div>
+              <div class="contact-item-label">服務處位置（來訪前請先來電確認）</div>
               <div class="contact-item-value">
                 <a href="https://maps.app.goo.gl/Tm8BVukN7B3fkRPZ6" id="contact-address" target="_blank"
                   rel="noopener noreferrer" aria-label="在 Google Maps 開啟服務處位置：文化北路一段390號（另開分頁）">文化北路一段390號
@@ -1068,64 +689,16 @@
     </div>
   </section>
 
-  <!-- ══════════════════════════════════════
-       FOOTER
-  ══════════════════════════════════════ -->
-  <footer class="footer" role="contentinfo">
-    <div class="container">
-      <div class="footer-grid">
+  </main>
 
-        <div class="footer-brand">
-          <div class="footer-brand-name"><span class="ballot-number ballot-number--footer" aria-hidden="true">5</span><span>謝誌謙<span class="sr-only">，5 號</span></span></div>
-          <div class="footer-brand-slogan">堅持不懈‧勇往直前 · 新林里里長候選人</div>
-          <p class="footer-brand-desc">
-            有人聽、有人管、有人回，<br />
-            為新林里帶來真正有感的里政服務。
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h4>快速導覽</h4>
-          <ul>
-            <li><a href="#lookup">地址查詢</a></li>
-            <li><a href="xinlin-address/">門牌對照表</a></li>
-            <li><a href="#about">關於誌謙</a></li>
-            <li><a href="#method">我怎麼做事</a></li>
-            <li><a href="#policy">核心政見</a></li>
-            <li><a href="whitepaper/">政策白皮書</a></li>
-            <li><a href="petition/">里民陳情</a></li>
-            <li><a href="petition-board/">陳情處理進度</a></li>
-            <li><a href="donate/">政治獻金</a></li>
-            <li><a href="#foundation">第一件事</a></li>
-            <li><a href="#community">社群與聯絡</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>關注我們</h4>
-          <ul>
-            <li><a href="https://www.facebook.com/profile.php?id=61592284322183" id="footer-fb" target="_blank"
-                rel="noopener noreferrer">Facebook 粉絲專頁</a></li>
-            <!-- <li><a href="#" id="footer-ig">Instagram</a></li>
-            <li><a href="#" id="footer-threads">Threads</a></li> -->
-            <li><a href="https://lin.ee/Yxr8Nk2" id="footer-line" target="_blank" rel="noopener noreferrer">LINE
-                官方帳號</a></li>
-          </ul>
-        </div>
-
-      </div>
-
-      <div class="footer-bottom">
-        <p>
-          © <span id="currentYear"></span> <strong>新林里里長參選人謝誌謙競選團隊</strong> · 新北市林口區新林里
-        </p>
-        <p style="color:var(--color-text-dim);font-size:0.75rem;">
-          本網站為競選用途，所有政見以實際公告為準
-        </p>
-      </div>
-
-    </div>
-  </footer>
+  <div data-site-footer>
+    <noscript>
+      <nav class="site-shell site-fallback" aria-label="站務連結">
+        <a href="whitepaper/">競選政見原文</a>
+        <a href="donate/">政治獻金收據查詢</a>
+      </nav>
+    </noscript>
+  </div>
 
   <!-- 回到頂端按鈕 -->
   <button class="scroll-top" id="scrollTopBtn" aria-label="回到頁面頂端">
@@ -1134,28 +707,15 @@
     </svg>
   </button>
 
-  <!-- ══════════════════════════════════════
-       LIGHTBOX（里界圖／鄰別對照表放大檢視）
-  ══════════════════════════════════════ -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="關閉放大檢視">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-        stroke-linejoin="round" aria-hidden="true">
-        <path d="M18 6 6 18" />
-        <path d="m6 6 12 12" />
-      </svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
     <div class="lightbox-stage" id="lightboxStage">
-      <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+      <img class="lightbox-img" id="lightboxImg" alt="" />
     </div>
     <p class="lightbox-caption" id="lightboxCaption"></p>
     <p class="lightbox-hint">點圖片可再放大，拖曳或滑動可平移<span class="lightbox-hint-key">　·　按 Esc 關閉</span></p>
   </div>
-
-  <script src="js/address-lookup-data.js"></script>
-  <script src="js/address-lookup.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/hero-ticker.js" defer></script>
 </body>
-
 </html>

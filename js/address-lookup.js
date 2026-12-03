@@ -83,7 +83,7 @@ function renderResult(state, payload) {
       <div class="lookup-result-icon" aria-hidden="true">✓</div>
       <div class="lookup-result-body">
         <h3>您的地址屬於新林里 第 ${neighborhood} 鄰</h3>
-        <p>恭喜！這裡是新林里的範圍，11/28(六) 別忘了投票支持謝誌謙。</p>
+        <p>本結果依新林里門牌鄰別對照資料查得。</p>
         ${communities.length ? `<p class="lookup-result-communities">同一鄰的社區／建案：${communities.join('、')}</p>` : ''}
       </div>
     `;
