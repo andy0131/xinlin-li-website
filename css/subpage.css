@@ -277,6 +277,20 @@
 }
 .notice strong { color: var(--color-text); }
 
+/* 提示框裡的電話號碼：可直接點撥，畫成醒目的號碼膠囊 */
+.notice .notice-tel {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-gold) 18%, transparent);
+  color: var(--color-text);
+  font-weight: 900;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.notice .notice-tel:hover,
+.notice .notice-tel:focus-visible { background: color-mix(in srgb, var(--color-gold) 32%, transparent); }
+
 /* --- 權責分野（我上任就能做／我要去爭取） --- */
 .mandate {
   margin: 0 0 24px;

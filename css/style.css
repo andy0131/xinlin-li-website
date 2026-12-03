@@ -2310,27 +2310,96 @@ body.lightbox-open { overflow: hidden; }
   .vision-icon { width: 44px; height: 44px; font-size: 1.3rem; margin-left: 10px; }
   .scroll-top { bottom: 20px; right: 20px; }
 
+  /* --- 社群／里民服務卡：手機改為「列表列」——圖示｜標題＋說明｜箭頭。
+         整張卡片本身就是連結，所以把桌面版的膠囊按鈕收成右側的圓形箭頭，
+         避免「卡片裡又一顆按鈕」；說明文字保留，讓人點之前知道會去哪。
+         版型與里民服務頁的列表（services.css .service-entry）一致。 --- */
+  .community-grid { gap: 12px; }
   .community-card {
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: 48px minmax(0, 1fr) 34px;
+    grid-template-areas:
+      "icon title arrow"
+      "icon desc  arrow";
     align-items: center;
     column-gap: 14px;
-    padding: 14px 18px;
+    row-gap: 3px;
+    padding: 16px;
+    border-radius: var(--radius-md, 16px);
+    text-align: left;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .community-card:active {
+    transform: scale(0.985);
+    border-color: var(--color-accent);
   }
   .community-card-icon {
-    grid-row: span 2;
-    font-size: 1.5rem;
-    margin-bottom: 0;
+    grid-area: icon;
+    box-sizing: border-box;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    padding: 11px;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
   }
   .community-card h3 {
-    font-size: 0.92rem;
-    margin-bottom: 2px;
+    grid-area: title;
+    align-self: end;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.4;
   }
   .community-card p {
-    display: none;
+    grid-area: desc;
+    align-self: start;
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.6;
   }
+  /* 文字只對螢幕閱讀器保留，畫面上換成圓形箭頭 */
   .community-card-cta {
-    font-size: 0.78rem;
+    grid-area: arrow;
+    position: relative;
+    display: block;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-width: 1px;
+    border-color: var(--color-border);
+    background: color-mix(in srgb, var(--color-accent) 6%, var(--color-surface));
+    font-size: 0;
+    color: transparent;
+  }
+  .community-card-cta::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid var(--color-accent-2);
+    border-right: 2px solid var(--color-accent-2);
+    transform: translate(-65%, -50%) rotate(45deg);
+  }
+  .community-card:hover .community-card-cta {
+    background: color-mix(in srgb, var(--color-accent) 6%, var(--color-surface));
+  }
+
+  /* --- 地址查詢：按鈕在手機上拉滿整排，文字要置中 --- */
+  .lookup-submit { justify-content: center; }
+
+  /* --- 頁尾：快速導覽改兩欄，連結加高到好點的觸控尺寸 --- */
+  .footer { padding: 40px 0 28px; }
+  .footer-col ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+  }
+  .footer-col ul li a {
+    display: block;
+    padding: 10px 0;
+    font-size: 0.9rem;
   }
 
   /* --- 六大政見：手機版橫向滑動卡片（純 CSS scroll-snap，不依賴 JS） --- */
@@ -2374,4 +2443,55 @@ body.lightbox-open { overflow: hidden; }
   .hero-name { font-size: 3rem; }
   .policy-grid { margin: 0 -16px; padding-left: 10vw; padding-right: 10vw; }
   .policy-card { flex-basis: 72vw; }
+}
+
+/* ============================================================
+   中文排版：避免最後一行只剩孤字
+   balance：短標題與置中的導言，各行長度平均（「拍照就能反／映」→ 兩行等長）
+   pretty ：一般段落，避免最後一行只剩一兩個字
+   不支援的瀏覽器會直接忽略，不影響版面。
+   ============================================================ */
+.section-title,
+.origin-title,
+.lookup-intro,
+.method-lead,
+.origin-text,
+.community-card h3,
+.community-card p,
+.vision-content h3 {
+  text-wrap: balance;
+}
+p,
+li,
+.about-fact-text,
+.method-card-text,
+.vision-content p {
+  text-wrap: pretty;
+}
+
+/* 卡片說明只有一兩行：只在「、」「，」或空格處斷行，不把「環境」「查詢碼」拆開。
+   沒有標點又超出寬度時，overflow-wrap 兜底強制斷行，不會溢出。 */
+.community-card h3,
+.community-card p {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 小螢幕：回到頂端按鈕縮小並靠近角落，減少蓋住內容（例如緊急電話方塊）的面積 */
+@media (max-width: 480px) {
+  .scroll-top { width: 40px; height: 40px; right: 12px; bottom: 14px; }
+  .scroll-top svg { width: 18px; height: 18px; }
+}
+
+/* Hero 副標與交接公告：平均分行，避免最後一行只剩「開始」「務安排」 */
+.hero-sub,
+.hero-notice-text {
+  text-wrap: balance;
+}
+
+/* Hero 副標中間有 <br>，balance 不起作用；改為只在標點處斷行：
+   「反映問題、追蹤案件、查詢鄰別，／都從這裡開始」 */
+.hero-sub {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }

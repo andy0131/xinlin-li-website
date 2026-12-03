@@ -33,6 +33,11 @@
           </a>
           <nav class="site-primary-nav" id="site-primary-nav" aria-label="主要導覽">
             <ul>${navLinks}</ul>
+            <!-- 只在手機版選單出現：最常用的兩個動作不必再多點一層 -->
+            <div class="site-menu-actions">
+              <a class="site-menu-cta" href="${href('petition/')}">反映里內問題</a>
+              <a class="site-menu-call" href="tel:0968013131">撥打服務電話</a>
+            </div>
           </nav>
           <div class="site-header-tools">
             <button class="site-theme-toggle" type="button" aria-pressed="false" aria-label="深色模式">

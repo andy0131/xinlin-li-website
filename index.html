@@ -51,10 +51,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" />
   <link rel="preload" as="image" href="assets/images/001.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="css/style.css?v=classic-20261203" />
-  <link rel="stylesheet" href="css/site-chrome.css?v=classic-20261203" />
-  <link rel="stylesheet" href="css/home-classic.css?v=classic-20261203" />
-  <script src="js/site-chrome.js?v=classic-20261203" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=mobile-20261203" />
+  <link rel="stylesheet" href="css/site-chrome.css?v=mobile-20261203" />
+  <link rel="stylesheet" href="css/home-classic.css?v=mobile-20261203" />
+  <script src="js/site-chrome.js?v=mobile-20261203" defer></script>
   <script src="js/address-lookup-data.js" defer></script>
   <script src="js/address-lookup.js?v=service-20261130" defer></script>
   <script src="js/main.js?v=classic-20261203" defer></script>
@@ -203,7 +203,7 @@
               <path d="M12 15h.01" />
             </svg>
             <h3>反映里內問題</h3>
-            <p>道路、路燈、排水、環境——需要追蹤與協調的一般里政案件</p>
+            <p>路燈、道路、排水、環境問題，拍照就能反映</p>
             <span class="community-card-cta">我要反映 →</span>
           </a></li>
 
@@ -215,7 +215,7 @@
               <path d="m9 14 2 2 4-4" />
             </svg>
             <h3>查我的案件</h3>
-            <p>輸入送出時拿到的案件編號與查詢碼，看目前處理到哪一步</p>
+            <p>用案件編號與查詢碼，看處理到哪一步</p>
             <span class="community-card-cta">查詢進度 →</span>
           </a></li>
 
@@ -228,7 +228,7 @@
               <rect width="7" height="5" x="3" y="16" rx="1" />
             </svg>
             <h3>公開陳情進度</h3>
-            <p>已公開案件的去識別化摘要與處理狀態，辦到哪裡大家都看得到</p>
+            <p>公開案件的處理狀態，辦到哪裡都看得到</p>
             <span class="community-card-cta">看進度看板 →</span>
           </a></li>
 
@@ -238,15 +238,21 @@
               <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
             </svg>
             <h3>聯絡里長</h3>
-            <p>電話、LINE 與服務地點，來訪前請先來電確認</p>
+            <p>電話、LINE 與服務地點</p>
             <span class="community-card-cta">聯絡方式 →</span>
           </a></li>
 
       </ul>
 
-      <p class="home-emergency reveal">
-        緊急狀況請直接撥打電話：火災、救護 <strong>119</strong>　刑案、危險狀況 <strong>110</strong>　路樹倒塌等立即危害 <strong>1999</strong>
-      </p>
+      <!-- 緊急電話做成可直接點撥的連結：手機上一按就撥出，不用再記號碼 -->
+      <div class="home-emergency reveal" role="note" aria-labelledby="emergency-title">
+        <p class="home-emergency-title" id="emergency-title">緊急狀況請直接撥打電話</p>
+        <ul class="home-emergency-list">
+          <li><a href="tel:119" aria-label="撥打 119：火災、救護"><strong>119</strong><span>火災、救護</span></a></li>
+          <li><a href="tel:110" aria-label="撥打 110：刑案、危險狀況"><strong>110</strong><span>刑案、危險狀況</span></a></li>
+          <li><a href="tel:1999" aria-label="撥打 1999 新北市民專線：路樹倒塌等立即危害"><strong>1999</strong><span>路樹倒塌<wbr>等立即危害</span></a></li>
+        </ul>
+      </div>
     </div>
   </section>
 
