@@ -364,7 +364,7 @@ img { max-width: 100%; display: block; }
 }
 
 /* 有滑鼠的桌面環境才用 hover 展開；觸控與手機一律靠點擊 */
-@media (hover: hover) and (min-width: 769px) {
+@media (hover: hover) and (min-width: 1025px) {
   .nav-item-has-sub:hover .nav-sub {
     opacity: 1;
     visibility: visible;
@@ -2210,9 +2210,9 @@ body.lightbox-open { overflow: hidden; }
   .hero-photo       { display: none; }
 }
 
-@media (max-width: 768px) {
-  .section { padding: 72px 0; }
-
+/* 主選單六個項目在 1024px 以下排不下一行，改用漢堡選單（原本是 768px，
+   平板直放與小視窗會把選單擠成兩行） */
+@media (max-width: 1024px) {
   .nav-links {
     display: none;
     position: fixed;
@@ -2269,6 +2269,11 @@ body.lightbox-open { overflow: hidden; }
   }
   .nav-sub.open { display: block; }
   .nav-sub-link { padding: 12px 16px; font-size: 0.95rem; }
+}
+
+@media (max-width: 768px) {
+  .section { padding: 72px 0; }
+
 
   .hero-actions { flex-direction: column; align-items: center; }
 
@@ -2429,7 +2434,7 @@ body.lightbox-open { overflow: hidden; }
 /* 觸控裝置點擊後 :hover 會殘留。「地址查詢」是手機選單裡唯一點了不跳頁的
    項目，殘留的底色會一直掛在那裡，看起來像被選中。無滑鼠的裝置直接關掉
    選單項的 hover 外觀，但保留 .active（當前所在區塊）的標示。 */
-@media (max-width: 768px) and (hover: none) {
+@media (max-width: 1024px) and (hover: none) {
   #navLinks.open .nav-link:hover:not(.active),
   #navLinks.open .nav-sub-link:hover:not(.active) {
     color: var(--color-text-dim);

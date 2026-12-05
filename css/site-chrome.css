@@ -1,11 +1,12 @@
+/* 全站共用頁首（js/site-chrome.js 產生）。
+   導覽列本體沿用競選期的 .navbar／.nav-sub 樣式（style.css、subpage.css），
+   這裡只負責掛載點與少數補充。 */
+
 :root {
   --site-ink: var(--color-primary);
   --site-accent: var(--color-accent-2);
-  /* 對齊競選期導覽列的 .nav-container（max-width 1300px、左右 24px），
-     logo 才會與首頁 Hero 文字及各區塊內容切齊 */
   --site-width: 1252px;
   --site-gutter: 24px;
-  --nav-h: 70px;
 }
 
 :root[data-theme="dark"] {
@@ -22,152 +23,37 @@ body[data-page] {
   margin-inline: auto;
 }
 
+/* .navbar 是 fixed，掛載點在內頁當作佔位，讓內容從導覽列下方開始；
+   首頁的 Hero 本來就讓導覽列疊在照片上，不需要佔位 */
 [data-site-header] {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  min-height: var(--nav-h);
+  height: var(--nav-h);
 }
 
 body[data-page="home"] [data-site-header] {
-  margin-block-end: calc(-1 * var(--nav-h));
+  height: 0;
 }
 
-.site-header {
-  --header-ink: var(--site-ink);
-  --header-muted: var(--color-text-dim);
-  --header-gold: var(--color-gold-ink);
-  --header-accent: var(--site-accent);
-  --header-menu: var(--color-surface);
-  --header-border: var(--color-border);
-  --header-hover: color-mix(in srgb, var(--site-accent) 9%, var(--color-surface));
-  color: var(--header-ink);
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--header-border);
-}
+/* 手機選單項目多（含展開的子選單），矮螢幕要能在面板內捲動 */
+@media (max-width: 1024px) {
+  .nav-links {
+    max-height: calc(100dvh - var(--nav-h));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    /* 捲動後導覽列本身有毛玻璃（backdrop-filter），面板再疊一層會讓底下內容透出來；
+       面板改用不透明底色、不另做模糊 */
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--color-bg);
+    box-shadow: 0 18px 30px rgb(15 21 46 / .14);
+  }
 
-[data-over-hero] .site-header {
-  --header-ink: #edf2ff;
-  --header-muted: #cbd7ee;
-  --header-gold: #f5d66b;
-  --header-accent: #fff;
-  --header-menu: #151e36;
-  --header-border: rgb(178 199 237 / .2);
-  --header-hover: rgb(205 221 255 / .13);
-  background: linear-gradient(180deg, rgb(8 13 30 / .56), transparent);
-  border-bottom-color: transparent;
-}
-
-.site-header-inner {
-  display: flex;
-  align-items: center;
-  gap: clamp(12px, 2vw, 28px);
-  min-height: calc(var(--nav-h) - 1px);
-}
-
-.site-brand {
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 8px;
-  color: var(--header-gold);
-  font-size: 1.2rem;
-  font-weight: 900;
-  line-height: 1.12;
-}
-
-.site-brand-detail {
-  display: block;
-  margin-block-start: 3px;
-  color: var(--header-muted);
-  font-size: .78rem;
-  font-weight: 500;
-}
-
-.site-primary-nav {
-  margin-inline-start: auto;
-}
-
-/* 選單底部的主要動作只在手機版出現（見 700px 斷點） */
-.site-menu-actions {
-  display: none;
-}
-
-.site-primary-nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  list-style: none;
-}
-
-.site-primary-nav a,
-.site-theme-toggle,
-.site-menu-toggle {
-  display: flex;
-  min-height: 44px;
-  align-items: center;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 8px;
-  color: var(--header-ink);
-  background: transparent;
-  font: inherit;
-  font-weight: 650;
-}
-
-.site-primary-nav a:hover,
-.site-primary-nav [aria-current],
-.site-theme-toggle:hover,
-.site-menu-toggle:hover,
-.site-menu-toggle[aria-expanded="true"] {
-  color: var(--header-accent);
-  background: var(--header-hover);
-}
-
-.site-header-tools {
-  display: flex;
-  flex: 0 0 auto;
-  gap: 4px;
-}
-
-.site-theme-toggle,
-.site-menu-toggle {
-  justify-content: center;
-  gap: 5px;
-  min-width: 44px;
-  cursor: pointer;
-}
-
-.site-theme-toggle {
-  width: 44px;
-  padding-inline: 0;
-  border: 1px solid var(--header-border);
-  border-radius: 50%;
-}
-
-.site-theme-toggle svg,
-.site-menu-toggle svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.site-menu-toggle,
-.site-theme-toggle .site-sun,
-.site-theme-toggle[aria-pressed="true"] .site-moon {
-  display: none;
-}
-
-.site-theme-toggle[aria-pressed="true"] .site-sun {
-  display: block;
+  :root[data-theme="dark"] .nav-links {
+    background: var(--color-bg);
+  }
 }
 
 .site-skip {
-  position: absolute;
+  position: fixed;
   top: 8px;
   left: var(--site-gutter);
   padding: 10px 16px;
@@ -176,7 +62,7 @@ body[data-page="home"] [data-site-header] {
   background: var(--color-surface);
   color: var(--site-accent);
   font-weight: 700;
-  z-index: 1;
+  z-index: 1001;
 }
 
 .site-skip:focus {
@@ -187,11 +73,6 @@ body[data-page="home"] [data-site-header] {
 .site-skip:focus-visible {
   outline: 2px solid var(--site-accent);
   outline-offset: 3px;
-}
-
-.site-header :focus-visible {
-  outline: 2px solid var(--header-accent);
-  outline-offset: 2px;
 }
 
 #main-content,
@@ -266,83 +147,14 @@ body[data-page] .service-directory {
   text-decoration: underline;
 }
 
-[data-over-hero] .site-fallback a {
-  color: #edf2ff;
+body[data-page="home"] .site-fallback {
+  position: relative;
+  z-index: 2;
+  padding-top: 80px;
 }
 
-@media (max-width: 700px) {
-  :root {
-    --nav-h: 62px;
-  }
-
-  .site-header-inner {
-    justify-content: space-between;
-  }
-
-  .site-primary-nav {
-    position: absolute;
-    top: calc(var(--nav-h) - 1px);
-    inset-inline: 0;
-    display: none;
-    padding: 8px var(--site-gutter) 12px;
-    border-bottom: 1px solid var(--header-border);
-    background: var(--header-menu);
-    box-shadow: var(--shadow-card);
-  }
-
-  .site-primary-nav[data-open],
-  .site-primary-nav ul {
-    display: grid;
-  }
-
-  /* 展開時在下方內容蓋一層遮罩：用超大擴散陰影做，不必另加元素；
-     clip-path 只讓陰影往下延伸，導覽列本身不會被蓋暗 */
-  .site-primary-nav[data-open] {
-    box-shadow: var(--shadow-card), 0 0 0 100vmax rgb(4 8 20 / .5);
-    clip-path: inset(0 0 -100vmax 0);
-  }
-
-  /* 選單列：加高到好點的觸控高度，列與列之間有分隔線 */
-  .site-primary-nav ul { gap: 0; }
-  .site-primary-nav li + li { border-top: 1px solid var(--header-border); }
-  .site-primary-nav ul a {
-    min-height: 52px;
-    padding-inline: 12px;
-    font-size: 1.02rem;
-  }
-
-  /* 底部兩顆主要動作 */
-  .site-menu-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 8px;
-    padding-top: 14px;
-    border-top: 1px solid var(--header-border);
-  }
-  .site-primary-nav .site-menu-actions a {
-    justify-content: center;
-    min-height: 48px;
-    border-radius: 999px;
-    font-weight: 800;
-  }
-  .site-primary-nav .site-menu-cta,
-  .site-primary-nav .site-menu-cta:hover {
-    color: #fff;
-    background: var(--color-accent);
-  }
-  .site-primary-nav .site-menu-call {
-    border: 1px solid var(--header-border);
-  }
-
-  .site-menu-toggle {
-    display: flex;
-    padding-inline: 8px;
-  }
-
-  .site-theme-toggle {
-    padding-inline: 0;
-  }
+body[data-page="home"] .site-fallback a {
+  color: #edf2ff;
 }
 
 @media (prefers-reduced-motion: reduce) {
