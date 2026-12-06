@@ -18,7 +18,10 @@
   // 以「里民最常來做的事」排序：先看公告、再辦事、查地址，其次才是政見與個人介紹。
   // 政治獻金已停止收受，只剩收據查詢，放在頁尾即可，不佔主選單位置。
   const menu = [
-    { label: '最新消息', href: 'news/' },
+    { label: '最新消息', sub: [
+      ['全部消息', 'news/'],
+      ['會勘進度', 'news/?cat=會勘進度'],
+    ] },
     { label: '里民服務', sub: [
       ['服務總覽', 'services/'],
       ['我要陳情', 'petition/'],
@@ -47,7 +50,7 @@
 
   function linkHtml(label, path, cls) {
     const url = resolve(path);
-    const current = !path.includes('#') && pageKey(url) === here;
+    const current = !/[#?]/.test(path) && pageKey(url) === here;
     return `<a href="${url}" class="${cls}${current ? ' active' : ''}"${current ? ' aria-current="page"' : ''}>${label}</a>`;
   }
 

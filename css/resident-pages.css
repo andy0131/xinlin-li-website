@@ -412,3 +412,184 @@
   font-size: .85rem;
   letter-spacing: .08em;
 }
+
+/* ══ 最新消息：欄目篩選、會勘進度卡（js/news.js） ══ */
+.resident-news-main {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.news-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.news-filters[hidden],
+.news-item[hidden] {
+  display: none;
+}
+
+.news-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 40px;
+  padding: 0 .95rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text-dim);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.news-filter:hover {
+  color: var(--color-text);
+  border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-border));
+}
+
+.news-filter[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.news-filter-count {
+  font-size: .78rem;
+  font-weight: 600;
+  opacity: .75;
+}
+
+.news-filter:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.news-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+
+.news-pin,
+.news-stage {
+  display: inline-block;
+  padding: .18rem .625rem;
+  border-radius: 999px;
+  font-size: .8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.news-pin {
+  background: var(--color-surface-2);
+  color: var(--color-text-dim);
+}
+
+.news-stage--active {
+  background: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface));
+  color: var(--color-accent-2);
+}
+
+.news-stage--done {
+  background: color-mix(in srgb, #16a34a 14%, var(--color-surface));
+  color: #15803d;
+}
+
+:root[data-theme="dark"] .news-stage--done {
+  color: #6ee7a0;
+}
+
+.news-stage--paused {
+  background: var(--color-surface-2);
+  color: var(--color-text-dim);
+}
+
+.news-place {
+  margin-inline-start: .75rem;
+}
+
+.news-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: .5rem 1rem;
+  margin-block: .25rem 1rem;
+  padding: .85rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+}
+
+.news-facts dt {
+  color: var(--color-text-dim);
+  font-size: .8rem;
+}
+
+.news-facts dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.news-timeline {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border-inline-start: 2px solid var(--color-border);
+}
+
+.news-timeline li {
+  position: relative;
+  padding: 0 0 1.1rem 1.25rem;
+}
+
+.news-timeline li:last-child {
+  padding-bottom: 0;
+}
+
+/* 時間軸上的節點；最新一筆（第一個）用金色標示 */
+.news-timeline li::before {
+  content: "";
+  position: absolute;
+  top: .45rem;
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-surface);
+  border-radius: 50%;
+  background: var(--color-text-dim);
+}
+
+.news-timeline li:first-child::before {
+  background: var(--color-gold);
+}
+
+.news-timeline-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+  align-items: baseline;
+  margin-bottom: .25rem;
+  color: var(--color-text-dim);
+  font-size: .875rem;
+}
+
+.news-timeline-head strong {
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+.news-timeline li > p:not(.news-timeline-head) {
+  color: var(--color-text-dim);
+}
+
+.news-timeline .case-photos {
+  margin: .6rem 0 0;
+}
+
+.news-item .case-photos {
+  margin-top: 1rem;
+}

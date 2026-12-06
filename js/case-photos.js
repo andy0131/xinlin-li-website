@@ -34,11 +34,11 @@ function renderCasePhotos(photos, caption) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'case-photo';
-    btn.setAttribute('aria-label', '放大第 ' + (i + 1) + ' 張完成照片');
+    btn.setAttribute('aria-label', '放大第 ' + (i + 1) + ' 張' + (caption || '完成') + '照片');
 
     const img = document.createElement('img');
     img.src = photo.thumb;
-    img.alt = '處理完成照片';
+    img.alt = (caption || '處理完成') + '照片';
     img.loading = 'lazy';
     img.decoding = 'async';
 

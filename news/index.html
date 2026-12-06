@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script src="../js/site-theme.js"></script>
   <title>最新消息｜新林里里民服務</title>
-  <meta name="description" content="新北市林口區新林里的最新消息、交接說明與里民服務異動。">
+  <meta name="description" content="新北市林口區新林里的最新消息、會勘進度、交接說明與里民服務異動。">
   <link rel="canonical" href="https://newlinkou.com/news/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_TW">
@@ -20,11 +20,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-  <link rel="stylesheet" href="../css/style.css?v=progress-20261206">
-  <link rel="stylesheet" href="../css/subpage.css?v=progress-20261206">
-  <link rel="stylesheet" href="../css/resident-pages.css?v=progress-20261206">
-  <script src="../js/site-chrome.js?v=progress-20261206" defer></script>
-  <link rel="stylesheet" href="../css/site-chrome.css?v=progress-20261206" />
+  <link rel="stylesheet" href="../css/style.css?v=news-20261206">
+  <link rel="stylesheet" href="../css/subpage.css?v=news-20261206">
+  <link rel="stylesheet" href="../css/resident-pages.css?v=news-20261206">
+  <link rel="stylesheet" href="../css/case-photos.css" />
+  <script src="../js/site-chrome.js?v=news-20261206" defer></script>
+  <script src="../js/case-photos.js" defer></script>
+  <script src="../js/news.js?v=news-20261206" defer></script>
+  <link rel="stylesheet" href="../css/site-chrome.css?v=news-20261206" />
 </head>
 <body data-page="news">
   <div data-site-header>
@@ -46,12 +49,14 @@
         </nav>
         <div class="section-label">最新消息</div>
         <h1 class="section-title">新林里<em>最新消息</em></h1>
-        <p class="page-head-lead">新林里的服務安排、里務公告與活動消息。</p>
+        <p class="page-head-lead">新林里的里務公告、會勘進度與活動消息。</p>
       </div>
     </header>
 
     <div class="resident-layout">
-      <div class="resident-news-list">
+      <div class="resident-news-main">
+      <div class="news-filters" id="newsFilters" role="group" aria-label="依欄目篩選" hidden></div>
+      <div class="resident-news-list" id="newsList">
       <article class="resident-panel resident-announcement" id="update-20261206" aria-labelledby="update-20261206-heading">
         <header>
           <p class="resident-tag resident-tag--gold">里政進度</p>
@@ -71,6 +76,7 @@
         <p>交接期間，可繼續查詢鄰別和既有案件，也可以透過服務電話或 LINE 聯絡我。里辦公處將設在文化北路一段 390 號（原競選總部），服務時段為週一至週五上午 10 點至下午 6 點。</p>
         <p class="resident-signature">謝誌謙 <span>新林里里長當選人</span></p>
       </article>
+      </div>
       </div>
       <aside class="resident-panel resident-panel--support" aria-labelledby="news-services-heading">
         <h2 id="news-services-heading">常用服務</h2>
