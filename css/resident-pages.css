@@ -334,3 +334,81 @@
   margin-bottom: clamp(1.5rem, 4vw, 2.75rem);
 }
 .page-head .resident-actions { margin-top: 20px; }
+
+/* ── 里政進度：狀態標籤與更新紀錄 ── */
+.resident-news-list {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.resident-news-date {
+  margin-top: .35rem;
+  color: var(--color-text-dim);
+  font-size: .875rem;
+}
+
+.resident-more {
+  color: var(--color-accent-2);
+  font-weight: 700;
+}
+
+.resident-more:hover {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.resident-tag--active {
+  background: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface));
+  color: var(--color-accent-2);
+}
+
+.resident-tag--done {
+  background: color-mix(in srgb, #16a34a 14%, var(--color-surface));
+  color: #15803d;
+}
+
+:root[data-theme="dark"] .resident-tag--done {
+  color: #6ee7a0;
+}
+
+.resident-progress > p.resident-progress-update {
+  padding: .7rem .9rem;
+  border-inline-start: 3px solid var(--color-gold);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-gold) 8%, var(--color-surface));
+  color: var(--color-text);
+}
+
+.resident-progress-update time {
+  display: block;
+  margin-bottom: .15rem;
+  color: var(--color-gold-ink);
+  font-size: .8125rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+
+/* 公告標題在窄螢幕不要從詞中間斷開（例如「遴／選」） */
+.resident-announcement h2 {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.resident-office-hours {
+  margin-block: .25rem .5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.resident-office-hours {
+  word-break: keep-all;
+}
+
+.resident-office-hours strong {
+  display: block;
+  color: var(--color-gold-ink);
+  font-size: .85rem;
+  letter-spacing: .08em;
+}
